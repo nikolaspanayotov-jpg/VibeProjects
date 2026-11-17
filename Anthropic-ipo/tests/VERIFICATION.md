@@ -204,3 +204,25 @@ At **23:14:48 UTC on 5 November 2026**, both ordinary public URLs returned HTTP 
 The owned local preview server was stopped after verification. This final documentation receipt does not change the validated HTML.
 
 Public project notes omit private hosting URLs, internal identifiers and export paths. Earlier validation history remains available in the repository's commit history. Automatic approval review rejected an upload containing historical private hosting metadata; the public record was narrowed to the current validation and GitHub publication evidence before retrying. No private credential transfer or deployment was attempted.
+
+
+## 17 November 2026 — Amendment No. 3 and current market context
+
+Reviewed the full 17 November S-1/A against 10 November, the new Form 8-A, official IPO FAQ, MSCI notice, NVIDIA announcement, broker terms and dated news. The final SEC/news check at approximately 20:59 UTC found no confirmed final offer price. Access limitations and implementation decisions are in `ipo-update-2026-11-17.md`.
+
+Actual checks on the updated guide:
+
+- General Chromium suite: 66 passed; one direct `file://` check remains unverified because browser administrator policy blocks that URL scheme. Local HTTP worked.
+- Reading/search/brief suite: 14 passed.
+- Offering/financial refresh: 6 passed; participation: 6 passed; UK pricing: 7 passed.
+- Position browser checks: 10 passed; pure position/forward arithmetic: 15 passed.
+- New 17 November suite: 5 passed, covering current/historical provenance, the amended rounded A/N supply table, distinct compensation scopes, $85 funding arithmetic, editable $105 reference, source-dialog focus and narrow/no-JavaScript layouts.
+- Total: **129 passed**, plus the separately identified file-URL limitation. All three executable inline scripts passed `node --check`. The non-executable font licence block was excluded from syntax checking.
+
+Verified 64 source previews and 15 glossary entries. The financial ledger, commitment data, historical SpaceX series, position defaults, forward assumptions and both planning scripts are byte-identical to the prior implementation. No calculator assumptions were silently changed to a reported price or target.
+
+Inspected actual mobile and desktop screenshots of the updated summary, price sensitivity, eligible-share table and conditional-index section. Fixed a misplaced nested panel that initially caused mobile overflow, then reran the affected suites successfully. Also separated summary links onto distinct lines and repeated the general/latest suites. Checked 320, 390, 768 and 1440px, enlarged text and no-JavaScript content. Horizontally scrollable data tables remain contained within their labelled table regions.
+
+The companion brief remains **two A4 pages with JavaScript and two without**, at 100% with browser headers/footers off. The full reference guide produces 64 pages in both paths. Inspected the brief's second page and full-guide price-table print pages; dates, sources, qualifications and currency values are readable. PDFs and screenshots remain generated, ignored artifacts.
+
+No browser page/console errors or runtime third-party requests were observed. Checks use Chromium; no other engine, screen reader or authenticated brokerage application was tested. IBKR UK IPO-specific charges, order limits and deadline remain unverified. Published news summaries do not claim that paywalled articles or underlying analyst notes were read in full.

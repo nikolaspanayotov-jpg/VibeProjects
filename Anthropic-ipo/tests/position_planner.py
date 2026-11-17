@@ -134,7 +134,7 @@ with sync_playwright() as p:
     record('Unknown fees cannot produce a net result; explicit fees, GBP cap breach, zero/fractional allocations and keyboard reset have meaningful states')
 
     metadata=json.loads(page.locator('#source-preview-data').text_content())
-    assert len(metadata)==56
+    assert len(metadata)==64
     for source_id in ['source-morningstar11','source-morningstar9','source-damodaran3','source-hl-offer','source-hl-first-day','source-sec-orders','source-hmrc-shares','source-hmrc-matching']:
         link=page.locator('a.source-link[href="#'+source_id+'"]').first
         link.evaluate("e=>{let p=e.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}}")

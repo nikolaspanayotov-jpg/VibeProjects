@@ -1,0 +1,22 @@
+[
+  {
+    "check": "Current, historical and regional sources retain distinct dates; listing approval, press pricing and index eligibility do not become completion",
+    "result": "passed"
+  },
+  {
+    "check": "Amended A/N release cohorts preserve filed rounding and conversion scope; compensation and ownership scopes remain explicit",
+    "result": "passed"
+  },
+  {
+    "check": "Static repricing cash amounts reconcile to quantity/FX; existing calculators handle $85 funding and a $105 reference without changing entry discipline",
+    "result": "passed"
+  },
+  {
+    "check": "New official and reported evidence opens with the correct provenance and restores keyboard focus",
+    "result": "passed"
+  },
+  {
+    "check": "New panels reflow at 320/390/768/1440px and enlarged text; source content and price table survive without JavaScript; no external runtime requests or page errors",
+    "result": "passed"
+  }
+]

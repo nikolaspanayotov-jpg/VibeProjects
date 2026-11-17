@@ -28,9 +28,9 @@ with sync_playwright() as p:
     expect(page.locator('.status-panel')).to_contain_text('subject to regulatory clearance')
     expect(page.locator('.status-list')).to_contain_text('final price pending')
     metadata = json.loads(page.locator('#source-preview-data').text_content())
-    assert len(metadata)==56
-    assert metadata['source-a-cover']['date']=='2026-11-10'
-    assert metadata['source-a-register']['date']=='2026-11-14'
+    assert len(metadata)==64
+    assert metadata['source-a-cover']['date']=='2026-11-17'
+    assert metadata['source-a-register']['date']=='2026-11-17'
     for key in ['ipo','uk','eea','au-ca','jp']:
         source_id='source-a-'+key+'-fwp'
         assert metadata[source_id]['kind']=='Issuer FWP'

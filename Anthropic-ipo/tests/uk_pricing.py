@@ -32,7 +32,7 @@ with sync_playwright() as p:
     expect(page.locator('#uk-cost-method')).to_contain_text('not verified IPO subscription fees')
     record('Common issuer pricing, amendable regional ceiling, CDI route and unknown IPO-specific charges remain distinct')
 
-    page.locator('#what-changed a[href="#uk-ipo-costs"]').click()
+    page.goto(URL+'#uk-ipo-costs')
     assert region.bounding_box()['y']>=page.locator('.masthead').bounding_box()['height']
     page.reload()
     assert page.url.endswith('#uk-ipo-costs')
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     record('Invalid, empty, fractional and above-cap inputs hide results; tiny values stay nonzero and keyboard reset announces assumptions')
 
     metadata = json.loads(page.locator('#source-preview-data').text_content())
-    assert len(metadata)==56
+    assert len(metadata)==64
     for source_id,kind,label in [('source-a-international-brokers','Company page','Checked'),
                                   ('source-ibkr-uk-offer','Broker announcement','Published'),
                                   ('source-ibkr-fx','Broker fee schedule','Checked'),
