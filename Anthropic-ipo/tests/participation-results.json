@@ -1,6 +1,6 @@
 [
   {
-    "check": "Official expected EST dates are conditional; five additional FWPs have filing dates distinct from the S-1/A and review date",
+    "check": "Trading dates reflect the confirmed debut; five additional FWPs have filing dates distinct from the S-1/A and review date",
     "result": "passed"
   },
   {

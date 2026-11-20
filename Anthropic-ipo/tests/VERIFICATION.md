@@ -226,3 +226,13 @@ Inspected actual mobile and desktop screenshots of the updated summary, price se
 The companion brief remains **two A4 pages with JavaScript and two without**, at 100% with browser headers/footers off. The full reference guide produces 64 pages in both paths. Inspected the brief's second page and full-guide price-table print pages; dates, sources, qualifications and currency values are readable. PDFs and screenshots remain generated, ignored artifacts.
 
 No browser page/console errors or runtime third-party requests were observed. Checks use Chromium; no other engine, screen reader or authenticated brokerage application was tested. IBKR UK IPO-specific charges, order limits and deadline remain unverified. Published news summaries do not claim that paywalled articles or underlying analyst notes were read in full.
+
+## 20 November 2026 · final IPO pricing and Nasdaq debut
+
+Compared the 18 November final prospectus with the 17 November amendment and reviewed the pricing announcement, Nasdaq debut, Reuters market and analyst reporting, RetailBook results and MSCI decision. The guide uses the 19 November regular close and labels the 20 November premarket report separately. The research note gives source links and the remaining settlement and broker limits.
+
+All 129 browser and arithmetic checks passed, comprising 66 general Chromium checks, 14 reading and print checks, 6 final-terms checks, 6 participation checks, 7 UK pricing checks, 10 position browser checks, 15 pure arithmetic checks and 5 final refresh checks. The direct file URL remains unverified because the browser's policy blocks that scheme. Served HTTP worked. All executable inline scripts passed syntax checking.
+
+Verified the $83 calculator presets and their two share denominators, debut and close-relative return arithmetic, rounded share-release totals, source focus, and the static fallback. The financial ledger, compute commitments, prior position assumptions and SpaceX series match the previous snapshot. No runtime third-party requests or script errors were observed.
+
+Inspected the phone and desktop renderings of the debut, UK price and outlook sections, and the printed outlook and brief. The companion prints to two A4 pages with or without JavaScript. The full guide prints to 65 pages in both paths. Chromium was used for the browser checks. Screenshots and PDFs are generated locally and excluded from the commit.

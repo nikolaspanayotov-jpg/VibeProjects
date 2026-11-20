@@ -33,15 +33,15 @@ with sync_playwright() as p:
     expect(page.locator('#forecast-assumptions')).to_contain_text('+159.0%')
     expect(page.locator('#forecast-assumptions')).to_contain_text('+102.2%')
     expect(page.locator('#hl-access-example')).to_contain_text('15:00 London')
-    expect(page.locator('#hl-access-example')).to_contain_text('not IBKR')
+    expect(page.locator('#hl-access-example')).to_contain_text('Individual IBKR charges depend on the account')
     expect(page.locator('#position-plan')).to_contain_text('not recover the initial $1,480')
     expect(page.locator('#position-method')).to_contain_text('not an HMRC tax calculator')
     record('Published opinions, access limits, attributed forecasts, broker-specific terms and author rules remain separate from filed results')
 
-    expect(page.locator('#entry-reference-rows tr')).to_have_count(5)
-    expect(page.locator('#entry-reference-rows tr').nth(1)).to_contain_text('+$360.00')
-    expect(page.locator('#entry-reference-rows tr').last).to_contain_text('−$160.00')
-    page.locator('#entry-reference').fill('100')
+    expect(page.locator('#entry-reference-rows tr')).to_have_count(4)
+    expect(page.locator('#entry-reference-rows tr').first).to_contain_text('+$180.00')
+    expect(page.locator('#entry-reference-rows tr').last).to_contain_text('−$462.00')
+    page.locator('#entry-reference').fill('115.10')
     expect(page.locator('#entry-reference-context')).to_contain_text('Custom illustrative reference')
     expect(page.locator('#entry-reference-rows tr').last).to_contain_text('$0.00')
     page.locator('#entry-reference').fill('')
@@ -134,7 +134,7 @@ with sync_playwright() as p:
     record('Unknown fees cannot produce a net result; explicit fees, GBP cap breach, zero/fractional allocations and keyboard reset have meaningful states')
 
     metadata=json.loads(page.locator('#source-preview-data').text_content())
-    assert len(metadata)==64
+    assert len(metadata)==73
     for source_id in ['source-morningstar11','source-morningstar9','source-damodaran3','source-hl-offer','source-hl-first-day','source-sec-orders','source-hmrc-shares','source-hmrc-matching']:
         link=page.locator('a.source-link[href="#'+source_id+'"]').first
         link.evaluate("e=>{let p=e.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}}")
@@ -175,7 +175,7 @@ with sync_playwright() as p:
     nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':1000}).new_page()
     nojs.goto(URL)
     expect(nojs.locator('#position-form')).to_be_hidden()
-    expect(nojs.locator('#entry-reference-rows tr')).to_have_count(5)
+    expect(nojs.locator('#entry-reference-rows tr')).to_have_count(4)
     assert nojs.locator('#forward-matrix td').count()==9
     for label in ['Gross purchase outflows','Remaining acquisition average','Realised economic P/L','Combined P/L after holding costs']:
         assert row(nojs,label).locator('th,td').all_text_contents()==row(page,label).locator('th,td').all_text_contents()

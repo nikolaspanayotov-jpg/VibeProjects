@@ -1,6 +1,6 @@
 [
   {
-    "check": "Current, historical and regional sources retain distinct dates; listing approval, press pricing and index eligibility do not become completion",
+    "check": "First-session return denominators, UK price, prospectus dates and premarket observation are distinct",
     "result": "passed"
   },
   {
@@ -8,7 +8,7 @@
     "result": "passed"
   },
   {
-    "check": "Static repricing cash amounts reconcile to quantity/FX; existing calculators handle $85 funding and a $105 reference without changing entry discipline",
+    "check": "Close-relative scenario and dilution arithmetic reconcile; FX examples and historical entry limits use their own basis",
     "result": "passed"
   },
   {

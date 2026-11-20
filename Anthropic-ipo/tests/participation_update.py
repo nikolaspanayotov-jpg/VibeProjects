@@ -22,21 +22,21 @@ with sync_playwright() as p:
     page.on('console', lambda e: errors.append(e.text) if e.type=='error' else None)
     page.on('request', lambda r: requests.append(r.url))
     page.goto(URL, wait_until='networkidle')
-    expect(page.locator('.status-list')).to_contain_text('$70–$78')
-    expect(page.locator('.status-list')).to_contain_text('18 November 2026')
+    expect(page.locator('.status-list')).to_contain_text('$83.00')
+    expect(page.locator('.status-list')).to_contain_text('18 November')
     expect(page.locator('.status-list')).to_contain_text('19 November 2026')
-    expect(page.locator('.status-panel')).to_contain_text('subject to regulatory clearance')
-    expect(page.locator('.status-list')).to_contain_text('final price pending')
+    expect(page.locator('.status-panel')).to_contain_text('Trading on Nasdaq')
+    expect(page.locator('.status-list')).to_contain_text('First close')
     metadata = json.loads(page.locator('#source-preview-data').text_content())
-    assert len(metadata)==64
-    assert metadata['source-a-cover']['date']=='2026-11-17'
-    assert metadata['source-a-register']['date']=='2026-11-17'
+    assert len(metadata)==73
+    assert metadata['source-a-cover']['date']=='2026-11-19'
+    assert metadata['source-a-register']['date']=='2026-11-20'
     for key in ['ipo','uk','eea','au-ca','jp']:
         source_id='source-a-'+key+'-fwp'
         assert metadata[source_id]['kind']=='Issuer FWP'
         assert metadata[source_id]['date']=='2026-11-12'
         expect(page.locator('#'+source_id)).to_contain_text('Issuer-dated')
-    record('Official expected EST dates are conditional; five additional FWPs have filing dates distinct from the S-1/A and review date')
+    record('Trading dates reflect the confirmed debut; five additional FWPs have filing dates distinct from the S-1/A and review date')
 
     page.locator('#what-changed a[href="#regional-access"]').click()
     assert page.locator('#regional-access').bounding_box()['y']>=page.locator('.masthead').bounding_box()['height']
@@ -44,10 +44,10 @@ with sync_playwright() as p:
     page.keyboard.press('Enter')
     expect(page.locator('#regional-documents')).to_have_attribute('open','')
     region=page.locator('#regional-access')
-    for text in ['$120 maximum', '$70–$78', 'not a newly announced U.S. range', '16:00 CET / 10:00 ET', 'each intermediary sets its own closing time', '20 November', 'AEDT', 'EST', 'Switzerland', 'Germany', 'Sweden']:
+    for text in ['$120 maximum', '$70–$78', 'final $83 offer price', '16:00 CET / 10:00 ET', 'Each intermediary sets its own closing time', '20 November', 'AEDT', 'EST', 'Switzerland', 'Germany', 'Sweden']:
         expect(region).to_contain_text(text)
     expect(region).to_contain_text('not additional shares')
-    expect(region).to_contain_text('does not establish your eligibility')
+    expect(region).to_contain_text('Intermediaries confirmed individual allocations')
     record('Regional scope, broker cutoffs, the legal price ceiling and AEDT/EST civil-date difference remain visible and qualified')
 
     link=page.locator('#regional-access a[href="#source-a-eea-fwp"]')

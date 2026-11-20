@@ -1,10 +1,10 @@
 [
   {
-    "check": "Primary/secondary shares and gross range reconcile; conditional placement, fees, tax use and funding overlap remain explicit",
+    "check": "Primary/secondary shares and gross proceeds reconcile; conditional placement, fees, tax use and funding overlap remain explicit",
     "result": "passed"
   },
   {
-    "check": "Both $74 presets reconcile to independently summed economic columns and nine-month revenue; non-economic shares are excluded",
+    "check": "Both $83 presets reconcile to independently summed economic columns and nine-month revenue; non-economic shares are excluded",
     "result": "passed"
   },
   {

@@ -28,7 +28,7 @@ with sync_playwright() as p:
                  'maximum can be amended', 'do not establish $120 as a universal or separate UK cap',
                  'one for each underlying share', 'unverified', 'not a maximum all-in cost']:
         expect(region).to_contain_text(text)
-    expect(page.locator('#uk-ibkr-checks')).to_contain_text('cash-only subscription cannot guarantee exactly 20 shares')
+    expect(page.locator('#uk-ibkr-checks')).to_contain_text('number allocated')
     expect(page.locator('#uk-cost-method')).to_contain_text('not verified IPO subscription fees')
     record('Common issuer pricing, amendable regional ceiling, CDI route and unknown IPO-specific charges remain distinct')
 
@@ -38,14 +38,14 @@ with sync_playwright() as p:
     assert page.url.endswith('#uk-ipo-costs')
     assert region.bounding_box()['y']>=page.locator('.masthead').bounding_box()['height']
     expect(page.locator('#uk-cost-shares')).to_have_value('20')
-    expect(page.locator('#uk-cost-consideration')).to_have_text('$1,480.00 for the shares')
-    expect(page.locator('#uk-usd-total')).to_have_text('£1,184.00')
-    expect(page.locator('#uk-auto-extra')).to_have_text('≈ £0.36')
-    expect(page.locator('#uk-auto-per-share')).to_have_text('≈ 1.78p')
-    expect(page.locator('#uk-auto-total')).to_have_text('≈ £1,184.36')
+    expect(page.locator('#uk-cost-consideration')).to_have_text('$1,660.00 for the shares')
+    expect(page.locator('#uk-usd-total')).to_have_text('£1,328.00')
+    expect(page.locator('#uk-auto-extra')).to_have_text('≈ £0.40')
+    expect(page.locator('#uk-auto-per-share')).to_have_text('≈ 1.99p')
+    expect(page.locator('#uk-auto-total')).to_have_text('≈ £1,328.40')
     expect(page.locator('#uk-manual-extra')).to_have_text('£1.60')
     expect(page.locator('#uk-manual-per-share')).to_have_text('8.00p')
-    expect(page.locator('#uk-manual-percent')).to_have_text('0.135%')
+    expect(page.locator('#uk-manual-percent')).to_have_text('0.120%')
     query = page.locator('#briefing-query')
     query.fill('0.20 basis point')
     query.press('Enter')
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     assert passage.evaluate('e=>e===document.activeElement')
     assert passage.bounding_box()['y']>=page.locator('.masthead').bounding_box()['height']
     page.locator('#uk-cost-method summary').click()
-    record('Direct and search passage links survive reload with header clearance; 20-share midpoint illustration rounds only after calculation')
+    record('Direct and search passage links survive reload with header clearance; 20-share final-price illustration rounds only after calculation')
 
     page.locator('#uk-cost-price').fill('78')
     page.locator('#uk-cost-shares').fill('5')
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     record('Invalid, empty, fractional and above-cap inputs hide results; tiny values stay nonzero and keyboard reset announces assumptions')
 
     metadata = json.loads(page.locator('#source-preview-data').text_content())
-    assert len(metadata)==64
+    assert len(metadata)==73
     for source_id,kind,label in [('source-a-international-brokers','Company page','Checked'),
                                   ('source-ibkr-uk-offer','Broker announcement','Published'),
                                   ('source-ibkr-fx','Broker fee schedule','Checked'),
@@ -129,7 +129,7 @@ with sync_playwright() as p:
     page.emulate_media(media='print')
     expect(page.locator('#uk-cost-form')).to_be_hidden()
     expect(page.locator('#uk-cost-context')).to_contain_text('20 allocated shares')
-    expect(page.locator('#uk-manual-total')).to_have_text('£1,185.60')
+    expect(page.locator('#uk-manual-total')).to_have_text('£1,329.60')
     record('Expanded UK content reflows at 320, 390, 768 and 1440px; printed results retain assumptions with controls hidden')
 
     nojs = browser.new_context(java_script_enabled=False,viewport={'width':390,'height':1000}).new_page()

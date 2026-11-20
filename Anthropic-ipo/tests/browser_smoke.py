@@ -52,15 +52,15 @@ with sync_playwright() as p:
     expect(page.locator("#result-amount")).to_have_text("−$567m")
     expect(page.get_by_role("radio", name="Third quarter 2026")).to_be_checked()
     expect(page.locator("#ledger-title")).to_have_text("Third quarter 2026")
-    expect(page.locator(".status-list")).to_contain_text("final price pending")
+    expect(page.locator(".status-list")).to_contain_text("$97.17")
     expect(page.locator("#briefing h3")).to_have_count(3)
-    expect(page.locator("#briefing")).to_contain_text("$70–$78 proposed")
+    expect(page.locator("#briefing")).to_contain_text("$83.00 offer")
     expect(page.locator("#per100-amount")).to_have_text("$103")
     expect(page.locator("#margin-amount")).to_have_text("−3.3%")
     expect(page.locator("#briefing")).to_contain_text("Q3 2026 GAAP operating loss")
     record("60-second briefing and latest-Q3 default explanation")
     no_overflow(page, "390px default reflow")
-    record("HTTP 200, preliminary terms and Q3 default")
+    record("HTTP 200, final terms and Q3 default")
 
     invalid = page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
         .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash)""")
@@ -80,19 +80,19 @@ with sync_playwright() as p:
     expect(views).to_contain_text("excludes investing activities and financing proceeds")
     record("Nine-month financial measures, September liquidity and non-cash/investing qualifications")
 
-    expect(page.locator(".status-list")).to_contain_text("$70–$78")
-    expect(page.locator(".status-list")).to_contain_text("17 November 2026")
+    expect(page.locator(".status-list")).to_contain_text("$83.00")
+    expect(page.locator(".status-list")).to_contain_text("20 November 2026")
     page.locator("#filing-history > summary").click()
-    expect(page.locator("#filing-history li")).to_have_count(5)
+    expect(page.locator("#filing-history li")).to_have_count(6)
     expect(page.locator("#filing-history")).to_contain_text("26 October 2026")
     page.locator("#filing-history > summary").click()
     expect(page.locator('.comparison .historical-label')).to_contain_text("January–June 2026 for both")
     record("Latest amendment/check dates, original filing history and historical matched comparison")
 
-    expect(page.locator("#what-changed")).to_contain_text("17 November 2026")
+    expect(page.locator("#what-changed")).to_contain_text("20 November 2026")
     expect(page.locator("#what-changed .update-grid > div")).to_have_count(3)
-    expect(page.locator("#what-changed")).to_contain_text("Listing approved; price still preliminary")
-    expect(page.locator("#what-changed")).to_contain_text("New expectations, familiar risks")
+    expect(page.locator("#what-changed")).to_contain_text("$83 offer")
+    expect(page.locator("#what-changed")).to_contain_text("£63.20 UK offer")
     for link in page.locator('#what-changed a:not(.source-link)').all():
         link.click()
         assert page.evaluate("location.hash") == link.get_attribute("href")
@@ -101,12 +101,12 @@ with sync_playwright() as p:
     record("Returning-reader changes distinguish filing, added context and unresolved terms; onward links work")
 
     retail = page.locator("#retail-access")
-    expect(retail).to_contain_text("An allocation in the offering would use the final IPO price")
-    expect(retail).to_contain_text("does not guarantee")
-    expect(retail).to_contain_text("request deadlines and allocation rules require current platform confirmation")
-    expect(retail).to_contain_text("up to 20% of the offering")
+    expect(retail).to_contain_text("Allocated retail investors paid the $83 offer price")
+    expect(retail).to_contain_text("actual quantity and fees")
+    expect(retail).to_contain_text("Offering allocations varied")
+    expect(retail).to_contain_text("less than 20% of the offering")
     assert retail.locator(".retail-dates time").evaluate_all("es=>es.map(e=>e.dateTime)") == [
-        "2026-11-17", "2026-11-04", "2026-11-17"
+        "2026-11-19", "2026-11-04", "2026-11-20"
     ]
     assert retail.locator(".retail-table tbody th").all_text_contents() == [
         "Schwab", "Fidelity", "Robinhood", "Trade-PMR", "SoFi", "E*TRADE"
@@ -117,11 +117,11 @@ with sync_playwright() as p:
     expect(page.locator("#retail-broker-details")).not_to_have_attribute("open", "")
     expect(retail.locator(".retail-table")).to_contain_text("National Financial Services LLC")
     expect(retail.locator(".retail-table")).to_contain_text("Trade-PMR, Inc.")
-    expect(retail).to_contain_text("availability depends on investor location")
+    expect(retail).to_contain_text("named selling platforms and legal entities")
     record("Retail access keeps six filed platform groups, legal entities, dates and unresolved allocation requirements explicit")
 
     expect(retail.locator(".retail-paths li")).to_have_count(2)
-    expect(retail).to_contain_text("fewer shares than sought, or none")
+    expect(retail).to_contain_text("fewer shares than requested")
     expect(retail.locator("#retail-market-effects")).to_contain_text("Analysis")
     expect(retail.locator("#retail-market-effects")).to_contain_text("Potential tailwind")
     expect(retail.locator("#retail-market-effects")).to_contain_text("Potential headwind")
@@ -241,7 +241,7 @@ with sync_playwright() as p:
     expect(page.locator("#roadmap .contract")).to_contain_text("do not automatically end")
     expect(page.locator("#roadmap .unknown")).to_have_count(2)
     assert page.locator("#roadmap time").evaluate_all("es=>es.map(e=>e.dateTime)") == ["2026-11-10", "2026-12", "2027-01", "2027-03", "2026-11-18", "2026-11-19"]
-    expect(page.locator("#roadmap .product-milestone")).to_contain_text("Final IPO pricing remains unconfirmed")
+    expect(page.locator("#roadmap .product-milestone")).to_contain_text("does not verify new contracts or financial outcomes")
     record("Roadmap separates expected dates, contract windows and unresolved milestones")
 
     expect(page.locator("a[data-term]")).to_have_count(15)
@@ -326,7 +326,7 @@ with sync_playwright() as p:
     page.keyboard.press("Enter")
     expect(dialog).to_be_visible()
     expect(page.locator("#source-preview-kind")).to_have_text("Filing")
-    expect(page.locator("#source-preview-date")).to_have_text("17 November 2026")
+    expect(page.locator("#source-preview-date")).to_have_text("19 November 2026")
     expect(page.locator("#source-preview-excerpt")).not_to_be_visible()
     expect(page.locator("#source-preview-context")).to_contain_text("Q3")
     expect(page.locator("#source-preview-original")).to_have_attribute("href", re.compile(r"https://www.sec.gov/Archives/"))
@@ -366,14 +366,14 @@ with sync_playwright() as p:
         assert page.locator("#source-preview-original").get_attribute("href").startswith("https://")
         page.locator("#source-preview-close").click()
     page.locator("details[open]").evaluate_all("es=>es.forEach(e=>e.open=false)")
-    assert len(metadata) == 64
+    assert len(metadata) == 73
     assert metadata["source-a-gsa"]["kind"] == "Company announcement"
     assert metadata["source-a-science"]["kind"] == "Company research"
     assert metadata["source-a-event"]["date"] == "2026-11-10"
-    assert metadata["source-a-register"]["date"] == "2026-11-17"
-    assert metadata["source-a-retail"]["kind"] == "Filing" and metadata["source-a-retail"]["date"] == "2026-11-17"
+    assert metadata["source-a-register"]["date"] == "2026-11-20"
+    assert metadata["source-a-retail"]["kind"] == "Filing" and metadata["source-a-retail"]["date"] == "2026-11-19"
     assert metadata["source-retail-barrons"]["kind"] == "Third-party report" and metadata["source-retail-barrons"]["date"] == "2026-11-04"
-    record("All 64 source previews preserve provenance and distinguish retail filing, report and register-check dates")
+    record("All 73 source previews preserve provenance and distinguish retail filing, report and register-check dates")
     expect(page.locator("#definition-net-revenue-retention").locator("xpath=following-sibling::dd[1]")).to_contain_text("Ultra")
     record("Retention definition includes Pro, Max and Ultra cohort exclusions")
 
@@ -563,8 +563,8 @@ with sync_playwright() as p:
     expect(nojs.locator(".retail-table")).to_be_visible()
     no_overflow(nojs, "390px no-JavaScript expanded retail names reflow")
     nojs.locator("#retail-broker-details > summary").click()
-    expect(nojs.locator("#retail-access")).to_contain_text("does not guarantee")
-    expect(nojs.locator("#retail-access")).to_contain_text("current platform confirmation")
+    expect(nojs.locator("#retail-access")).to_contain_text("actual quantity and fees")
+    expect(nojs.locator("#retail-access")).to_contain_text("Offering allocations varied")
     nojs.locator('#retail-access a[href="#entry-comparison"]').click()
     assert nojs.evaluate("location.hash") == "#entry-comparison"
     nojs.locator('#entry-comparison a[href="#retail-access"]').click()
